@@ -57,5 +57,7 @@ const CONFIG = {
   ],
   giftAddress: "Alamat pengiriman hadiah (a.n. Nama, 08xx-xxxx-xxxx)",   // ← CEK
   dua: "Ya Allah, berkahilah pernikahan kedua mempelai, satukan mereka dalam kebaikan, dan karuniakan keluarga yang sakinah, mawaddah, wa rahmah. Aamiin.",
+  supabase: { url: "https://uqojgabsvsnjgwsvbdcg.supabase.co", key: "sb_publishable_J81319MuB6IkSB0V9BIjbw_meXqrtrV" },
+  blockedWords: ["judi", "slot", "togel", "casino", "bokep", "porno"],
   music: "assets/music/wedding-song.mp3"
 };
