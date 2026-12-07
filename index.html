@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding of Aisyah & Fadhil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- OPENING -->
+<section id="cover" class="cover">
+  <img class="flower f-tl" src="assets/ornaments/flower.svg" alt="">
+  <img class="flower f-tr" src="assets/ornaments/flower.svg" alt="">
+  <div class="cover-in">
+    <div class="mono a1" id="mono"></div>
+    <p class="small a1">THE WEDDING OF</p>
+    <div class="arch a2"><img id="coverImg" alt="Foto mempelai"></div>
+    <h1 class="names script a3" id="coverNames"></h1>
+    <div class="guest a4"><p>Kepada Yth.<br>Bapak/Ibu/Saudara/i</p><h2 id="guestName">Tamu Undangan</h2></div>
+    <button id="openBtn" class="btn float a5">BUKA UNDANGAN</button>
+  </div>
+</section>
+
+<main id="main" hidden>
+<!-- HERO -->
+<section id="home" class="sec hero marble">
+  <img class="flower f-tl px" src="assets/ornaments/flower.svg" alt=""><img class="flower f-tr px" src="assets/ornaments/flower.svg" alt="">
+  <p class="bismillah rv">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <p class="small rv">THE WEDDING OF</p>
+  <div class="arch rv"><img id="heroImg" alt="Foto mempelai"></div>
+  <h2 class="names script rv" id="heroNames"></h2>
+  <p class="date rv" id="heroDate"></p>
+  <a href="#ayat" class="btn ghost rv">Scroll ↓</a>
+</section>
+
+<!-- AYAT -->
+<section id="ayat" class="sec mocha">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <h2 class="script gold rv">Ayat Suci</h2>
+  <p class="arab rv" id="ayatArab"></p>
+  <p class="terj rv" id="ayatTerj"></p>
+  <p class="src gold rv" id="ayatSrc"></p>
+</section>
+
+<!-- ACARA -->
+<section id="acara" class="sec marble">
+  <h2 class="script brown rv">Akad & Resepsi</h2>
+  <p class="rv lead">Dengan memohon rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i pada hari bahagia kami.</p>
+  <div class="couple-info rv"><b id="gName"></b><span id="gPar"></span><i class="script gold">&</i><b id="bName"></b><span id="bPar"></span></div>
+  <div class="cards" id="events"></div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown" class="sec mocha">
+  <h2 class="script gold rv">Menuju Hari Bahagia</h2>
+  <div class="cd rv" id="cd">
+    <div><b id="cdD">0</b><span>Hari</span></div><div><b id="cdH">0</b><span>Jam</span></div>
+    <div><b id="cdM">0</b><span>Menit</span></div><div><b id="cdS">0</b><span>Detik</span></div>
+  </div>
+  <p class="rv" id="cdMsg"></p>
+</section>
+
+<!-- LOVE STORY -->
+<section id="cerita" class="sec marble">
+  <h2 class="script brown rv">Love Story</h2>
+  <div class="timeline" id="story"></div>
+</section>
+
+<!-- GALERI -->
+<section id="galeri" class="sec mocha">
+  <h2 class="script gold rv">Galeri</h2>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- GIFT -->
+<section id="gift" class="sec marble">
+  <h2 class="script brown rv">Wedding Gift</h2>
+  <p class="lead rv">Kehadiran dan doa restu Anda adalah hadiah terindah. Namun bila ingin memberi tanda kasih, dapat melalui:</p>
+  <div class="cards" id="gifts"></div>
+  <div class="card rv" id="giftAddr"></div>
+</section>
+
+<!-- RSVP -->
+<section id="rsvp" class="sec mocha">
+  <h2 class="script gold rv">RSVP & Ucapan</h2>
+  <form id="rsvpForm" class="card form rv" novalidate>
+    <label>Nama<input name="name" id="fName" required maxlength="50"></label>
+    <label>Jumlah Tamu<select name="count" id="fCount"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <label>Kehadiran<select name="status" id="fStatus"><option value="Hadir">Hadir</option><option value="Tidak Hadir">Tidak Hadir</option></select></label>
+    <label>Ucapan<textarea name="msg" id="fMsg" rows="3" required maxlength="300"></textarea></label>
+    <p class="err" id="fErr"></p>
+    <button class="btn" type="submit">Kirim Konfirmasi</button>
+    <small>Mode demo: data tersimpan di browser ini saja. Hubungkan ke Firebase/Supabase lewat <code>WishStore</code> di main.js.</small>
+  </form>
+  <div class="wishes" id="wishes"></div>
+</section>
+
+<!-- PENUTUP -->
+<section id="penutup" class="sec closing">
+  <img class="flower f-tl" src="assets/ornaments/flower.svg" alt=""><img class="flower f-tr" src="assets/ornaments/flower.svg" alt="">
+  <div class="arch rv"><img id="closeImg" alt="Foto mempelai"></div>
+  <p class="rv lead light">Terima kasih atas doa dan kehadiran Anda. Semoga Allah membalas kebaikan Bapak/Ibu/Saudara/i.</p>
+  <p class="arab small-ar rv">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+  <p class="rv lead light" id="duaText"></p>
+  <h2 class="script names rv" id="closeNames"></h2>
+  <footer class="rv">Dibuat dengan cinta · <span id="yr"></span></footer>
+</section>
+</main>
+
+<nav id="nav" class="nav" hidden>
+  <a href="#home">Home</a><a href="#acara">Acara</a><a href="#cerita">Cerita</a><a href="#galeri">Galeri</a><a href="#rsvp">RSVP</a>
+</nav>
+<button id="musicBtn" class="fab music" hidden aria-label="Musik">♪</button>
+<button id="topBtn" class="fab top" aria-label="Kembali ke atas">↑</button>
+<div id="lb" class="lb" hidden><button id="lbX">✕</button><button id="lbP">‹</button><img id="lbImg" alt=""><button id="lbN">›</button></div>
+<div id="toast" class="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/countdown.js"></script>
+<script src="js/music.js"></script>
+</body>
+</html>
