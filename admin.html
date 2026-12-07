@@ -38,8 +38,12 @@ function draw(){
   const l=all.filter(w=>tab==='all'||(tab==='ok')===w.approved);
   $('#list').innerHTML=l.length?l.map(w=>`<div class="item"><b>${esc(w.name)}</b> <small>${esc(w.status)} · ${w.count} orang · ${new Date(w.created_at).toLocaleString('id-ID')}</small><p>${esc(w.msg)}</p><div class="act">${w.approved?`<button data-a="hide" data-id="${w.id}">Sembunyikan</button>`:`<button data-a="ok" data-id="${w.id}">Setujui</button>`}<button class="del" data-a="del" data-id="${w.id}">Hapus</button></div></div>`).join(''):'<p>Tidak ada data.</p>'}
 $('#list').onclick=async e=>{const a=e.target.dataset.a,id=e.target.dataset.id;if(!a)return;
-  if(a==='del'){if(!confirm('Hapus ucapan ini secara permanen?'))return;await fetch(`${url}/rest/v1/wishes?id=eq.${id}`,{method:'DELETE',headers:H()})}
-  else await fetch(`${url}/rest/v1/wishes?id=eq.${id}`,{method:'PATCH',headers:H(),body:JSON.stringify({approved:a==='ok'})});
+  let r;const hd={...H(),Prefer:'return=representation'};
+  if(a==='del'){if(!confirm('Hapus ucapan ini secara permanen?'))return;r=await fetch(`${url}/rest/v1/wishes?id=eq.${id}`,{method:'DELETE',headers:hd})}
+  else r=await fetch(`${url}/rest/v1/wishes?id=eq.${id}`,{method:'PATCH',headers:hd,body:JSON.stringify({approved:a==='ok'})});
+  if(r.status===401){alert('Sesi habis, silakan login lagi.');logout();return}
+  const d=await r.json().catch(()=>[]);
+  if(!r.ok||!d.length){alert('Gagal: tidak ada data yang berubah. Pastikan email admin sama dengan di aturan database.');return}
   load()};
 function start(){show(true);load()}
 if(!url){document.body.innerHTML='<p style="padding:1rem">Isi CONFIG.supabase di js/config.js terlebih dahulu.</p>'}else if(token)start();
