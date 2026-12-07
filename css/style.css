@@ -95,6 +95,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .nav a{color:var(--ivory);text-decoration:none;font-size:.82rem;padding:.35rem .6rem;border-radius:30px;transition:background .3s}.nav a:hover{background:var(--gold);color:var(--mocha)}
 .fab{position:fixed;right:.9rem;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--mocha);color:var(--gold);font-size:1.3rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .music{bottom:4.6rem}.music.on{animation:spin 4s linear infinite}.top{bottom:7.8rem;opacity:0;pointer-events:none;transition:opacity .4s}.top.show{opacity:1;pointer-events:auto}
+.music:not(.on){opacity:.55}
 @keyframes spin{to{transform:rotate(360deg)}}
 .toast{position:fixed;top:1rem;left:50%;transform:translate(-50%,-120%);background:var(--mocha);color:var(--ivory);border:1px solid var(--gold);padding:.6rem 1.2rem;border-radius:30px;z-index:300;transition:transform .4s var(--ease);max-width:90vw;text-align:center}.toast.show{transform:translate(-50%,0)}
 footer{margin-top:2rem;font-size:.85rem;opacity:.7;padding-bottom:3rem}
