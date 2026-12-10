@@ -16,9 +16,6 @@ function render(){
   $('#ayatArab').textContent=C.ayat.arab; $('#ayatTerj').textContent=`“${C.ayat.terjemah}”`; $('#ayatSrc').textContent=C.ayat.sumber;
   $('#gName').textContent=C.groom.full; $('#gPar').textContent=C.groom.parents; $('#bName').textContent=C.bride.full; $('#bPar').textContent=C.bride.parents;
   $('#events').innerHTML = C.events.map(e=>`<article class="card rv">${corners}<h3>${esc(e.title)}</h3><p><b>${esc(e.date)}</b></p>${e.time?`<p>${esc(e.time)}</p>`:''}<p><b>${esc(e.place)}</b></p><p>${esc(e.address)}</p><a class="btn" target="_blank" rel="noopener" href="${esc(e.maps)}">Google Maps</a></article>`).join('');
-  $('#story').innerHTML = C.story.map(s=>`<div class="tl-item rv"><b>${esc(s.year)}</b><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.title)}" loading="lazy">`:''}</div>`).join('');
-  $('#gallery').innerHTML = C.images.gallery.map((u,i)=>`<figure class="rv" data-i="${i}"><img src="${esc(u)}" alt="Galeri ${i+1}" loading="lazy"></figure>`).join('');
-  document.querySelectorAll('#gallery img').forEach(i=>i.onerror=fallback('Galeri'));
   $('#gifts').innerHTML = C.gifts.map((b,i)=>`<div class="atm rv"><span class="atm-bank">${esc(b.bank)}</span><div class="chip"></div>${b.logo?`<img class="atm-logo" src="${esc(b.logo)}" alt="${esc(b.bank)}" onerror="this.remove()">`:''}<button class="atm-no" data-copy="${i}" title="Ketuk untuk menyalin">${esc(b.number)}</button><p class="atm-name">${esc(b.name)}</p></div>`).join('');
   $('#giftAddr').innerHTML = `<h3>Kirim Hadiah</h3><p>${esc(C.giftAddress)}</p>`;
   $('#duaText').textContent = C.dua; $('#yr').textContent = new Date().getFullYear();
@@ -31,12 +28,6 @@ document.addEventListener('click', async e=>{
   toast('Nomor rekening berhasil disalin ✓');
 });
 
-let cur=0; const lb=$('#lb');
-function show(i){const l=C.images.gallery;cur=(i+l.length)%l.length;const im=$('#lbImg');im.onerror=fallback('Galeri');im.src=l[cur]}
-document.addEventListener('click',e=>{const f=e.target.closest('#gallery figure');if(f){show(+f.dataset.i);lb.hidden=false}});
-$('#lbX').onclick=()=>lb.hidden=true;$('#lbP').onclick=()=>show(cur-1);$('#lbN').onclick=()=>show(cur+1);
-lb.addEventListener('click',e=>{if(e.target===lb)lb.hidden=true});
-document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 
 /* ===== UCAPAN / RSVP =====
    Jika CONFIG.supabase.url terisi -> ucapan tersimpan di database (tampil ke semua tamu, setelah disetujui admin).
@@ -85,3 +76,19 @@ $('#topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 addEventListener('scroll',()=>$('#topBtn').classList.toggle('show',scrollY>600),{passive:true});
 render(); renderWishes();
 setInterval(()=>{ if(!document.hidden) renderWishes() }, 30000);
+
+/* Menu bawah: sorot menu sesuai bagian yang sedang dilihat */
+const navLinks=[...document.querySelectorAll('#nav a')];
+const navSecs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+let spyTick=false;
+function spy(){
+  spyTick=false;
+  const y=innerHeight*0.4; let cur=0;
+  navSecs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<=y) cur=i });
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) cur=navLinks.length-1;
+  navLinks.forEach((a,i)=>a.classList.toggle('on',i===cur));
+}
+const spyLater=()=>{ if(!spyTick){ spyTick=true; requestAnimationFrame(spy) } };
+addEventListener('scroll',spyLater,{passive:true});
+addEventListener('resize',spyLater);
+$('#openBtn').addEventListener('click',()=>{ setTimeout(spy,150); setTimeout(spy,1500) });

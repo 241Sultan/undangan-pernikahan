@@ -1,6 +1,6 @@
-
 const Music = (function () {
   const START = Number(CONFIG.musicStart ?? 30);
+  const END = Number(CONFIG.musicEnd ?? 192);   // 3:12 = 192 detik
   const a = new Audio(CONFIG.music);
   const btn = document.getElementById('musicBtn');
 
@@ -59,6 +59,13 @@ const Music = (function () {
     } else {
       a.pause();
       ui(false);
+    }
+  });
+
+  // Saat mencapai batas akhir (END), kembali ke detik START dan lanjut memutar
+  a.addEventListener('timeupdate', () => {
+    if (!a.paused && END > START + 1 && a.currentTime >= END) {
+      a.currentTime = a.duration > START + 1 ? START : 0;
     }
   });
 

@@ -93,7 +93,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .wish b{color:var(--gold)}.wish em{font-size:.8rem;opacity:.8;margin-left:.4rem}.wish p{word-break:break-word}
 .nav{position:fixed;bottom:.8rem;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:.2rem;background:rgba(73,55,47,.92);border:1px solid var(--gold);border-radius:40px;padding:.35rem .5rem;backdrop-filter:blur(6px);max-width:94vw}
 .nav[hidden],.fab[hidden],#main[hidden]{display:none}
-.nav a{color:var(--ivory);text-decoration:none;font-size:.82rem;padding:.35rem .6rem;border-radius:30px;transition:background .3s}.nav a:hover{background:var(--gold);color:var(--mocha)}
+.nav a{color:var(--ivory);text-decoration:none;font-size:.82rem;padding:.35rem .6rem;border-radius:30px;white-space:nowrap;transition:background .3s,color .3s}
+.nav a.on{background:var(--gold);color:var(--mocha)}
+@media(hover:hover){.nav a:hover{background:var(--gold);color:var(--mocha)}}
+@media(max-width:380px){.nav{padding:.3rem .35rem}.nav a{font-size:.74rem;padding:.35rem .45rem}}
 .fab{position:fixed;right:.9rem;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--mocha);color:var(--gold);font-size:1.3rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .music{bottom:4.6rem}.music.on{animation:spin 4s linear infinite}.top{bottom:7.8rem;opacity:0;pointer-events:none;transition:opacity .4s}.top.show{opacity:1;pointer-events:auto}
 .music:not(.on){opacity:.55}
@@ -103,3 +106,87 @@ footer{margin-top:2rem;font-size:.85rem;opacity:.7;padding-bottom:3rem}
 .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.rv.in{opacity:1;transform:none}
 @media(min-width:900px){body{font-size:1.2rem}.sec{padding:6rem 2rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+
+/* ===== TAMPILAN DESKTOP (tampilan HP tidak terpengaruh) ===== */
+.cover{overflow-x:hidden}
+@media(min-width:900px){
+  /* Cover / halaman pembuka */
+  .cover-in{padding:1.2rem 1.5rem}
+  .mono{width:112px;height:112px;margin-bottom:.8rem;box-shadow:0 0 0 6px rgba(198,166,107,.15)}
+  .mono::before{inset:5px}
+  .mono b{font-size:2.3rem}
+  .mono b:first-child{left:22px;top:17px}
+  .mono b:last-child{right:24px;bottom:15px}
+  .mono i{font-size:1.25rem}
+  .cover .small{font-size:1rem;letter-spacing:.45em}
+  .cover .arch{width:clamp(170px,26vh,320px);margin:1rem auto}
+  .cover .names{font-size:clamp(2.8rem,7.5vh,5rem)}
+  .guest{margin:1rem 0 1.2rem}
+  .guest p{font-size:1.15rem}
+  .guest h2{font-size:clamp(1.7rem,3.6vh,2.2rem)}
+  .cover .btn{font-size:1.05rem;padding:.9rem 2.6rem}
+  .cover .flower{width:clamp(220px,20vw,360px)}
+
+  /* Umum */
+  .sec{padding:7rem 3rem}
+  .sec h2.script{font-size:clamp(3.6rem,5vw,5rem);margin-bottom:2rem}
+  .flower{width:clamp(200px,18vw,320px)}
+  .corner{width:130px;height:130px}
+  .card .corner{width:64px;height:64px}
+  .lead{max-width:44rem;font-size:1.25rem;margin-bottom:2.2rem}
+  .small{font-size:.95rem}
+
+  /* Home & Penutup */
+  .arch{width:clamp(280px,24vw,380px)}
+  .names{font-size:clamp(4rem,6vw,6.4rem)}
+  .bismillah{font-size:2.4rem}
+  .date{font-size:1.4rem;margin:.8rem 0 2rem}
+  #home{padding-top:5rem;padding-bottom:5rem}
+  #home .arch{width:clamp(220px,31vh,380px)}
+
+  /* Ayat */
+  .arab{font-size:clamp(2rem,2.8vw,2.8rem);max-width:60rem;margin:0 auto}
+  .small-ar{font-size:1.9rem}
+  .terj{max-width:46rem;font-size:1.3rem}
+
+  /* Akad & Resepsi */
+  .cards{max-width:1000px;gap:2rem}
+  .card{padding:2.8rem 2.2rem;max-width:640px}
+  .cards .card{max-width:none}
+  .card.form{max-width:700px}
+  .card h3{font-size:2.8rem}
+  .card p{font-size:1.2rem}
+  .card .btn{font-size:.9rem;padding:.9rem 2.2rem}
+  .couple-info{max-width:44rem;gap:.4rem;margin-bottom:3rem}
+  .couple-info b{font-size:1.9rem}
+  .couple-info span{font-size:1.15rem}
+  .couple-info i{font-size:3rem}
+
+  /* Countdown */
+  .cd{max-width:720px;gap:1.2rem}
+  .cd div{padding:1.6rem .4rem}
+  .cd b{font-size:3.4rem}
+  .cd span{font-size:1rem;letter-spacing:.18em}
+
+  /* Wedding Gift */
+  .atm{max-width:420px;padding:1.5rem 1.7rem;row-gap:.9rem;border-radius:20px}
+  .atm-bank{font-size:1.1rem}
+  .chip{width:56px;height:42px}
+  .atm-logo{width:128px;height:38px}
+  .atm-no{font-size:1.6rem;padding:.5rem 1.2rem}
+  .atm-name{font-size:1.15rem}
+
+  /* RSVP */
+  .form{gap:1.3rem}
+  .form input,.form select,.form textarea{padding:.85rem 1rem;font-size:1.1rem}
+  .wishes{max-width:700px;max-height:520px}
+  .wish{padding:1.1rem 1.4rem}
+  .wish b{font-size:1.2rem}
+
+  /* Menu bawah & tombol melayang */
+  .nav{bottom:1.4rem;padding:.45rem .7rem;gap:.3rem}
+  .nav a{font-size:1rem;padding:.55rem 1.3rem}
+  .fab{right:1.8rem;width:54px;height:54px;font-size:1.5rem}
+  .music{bottom:1.4rem}
+  .top{bottom:5.2rem}
+}

@@ -2,7 +2,7 @@
    Tanda "← CEK" = bagian yang harus Anda samakan dengan data asli Anda. */
 const CONFIG = {
   groom: {
-    name: "Billi",
+    name: "Billy",
     full: "Ertin Brilliyan",
     parents: "Putra dari Bapak Eroh Sahadat dan Ibu Satini\nSumbang Banteran Rt 01/02"
   },
@@ -55,7 +55,7 @@ const CONFIG = {
     { bank: "Bank BCA", logo: "assets/images/bank/bca.png", number: "0462845799", name: "Febi Dwi M" },
     { bank: "Bank BNI", logo: "assets/images/bank/bni.png", number: "0597034325", name: "Didit kristianto" }  // ← CEK
   ],
-  giftAddress: "Alamat pengiriman hadiah (a.n. Nama, 08xx-xxxx-xxxx)",   // ← CEK
+  giftAddress: "Jl. Gunung Tugel, Karangklesem, Kec. Purwokerto Selatan\n (Febi, +62 857-2728-0525)",   // ← CEK
   dua: "Ya Allah, berkahilah pernikahan kedua mempelai, satukan mereka dalam kebaikan, dan karuniakan keluarga yang sakinah, mawaddah, wa rahmah. Aamiin.",
   supabase: { url: "https://uqojgabsvsnjgwsvbdcg.supabase.co", key: "sb_publishable_J81319MuB6IkSB0V9BIjbw_meXqrtrV" },
   blockedWords: ["judi", "slot", "togel", "casino", "bokep", "porno"],
