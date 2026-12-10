@@ -189,4 +189,5 @@ footer{margin-top:2rem;font-size:.85rem;opacity:.7;padding-bottom:3rem}
   .fab{right:1.8rem;width:54px;height:54px;font-size:1.5rem}
   .music{bottom:1.4rem}
   .top{bottom:5.2rem}
+  .card .note{font-style:italic;opacity:.85;margin:.1rem 0 .9rem}
 }

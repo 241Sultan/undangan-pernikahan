@@ -17,7 +17,8 @@ const CONFIG = {
   events: [
     {
       id: "akad", title: "Akad Nikah",
-      date: "Sabtu, 08 Agustus 2026", time: "08.00 – 10.00 WIB",
+      note: "Telah melaksanakan akad pada",
+      date: "Sabtu, 08 Agustus 2026",
       place: "KUA Karang Klesem, Kec.Purwokerto Selatan",                                // ← CEK
       address: "Jl. Sri Rahayu No.445-446, Windusara, Karangklesem, Kec. Purwokerto Selatan",   // ← CEK
       maps: "https://maps.app.goo.gl/uo1VNS6UAvwLFqsC6?g_st=iw"   // ← CEK

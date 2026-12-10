@@ -15,7 +15,7 @@ function render(){
   const g = new URLSearchParams(location.search); $('#guestName').textContent = g.get('to')||g.get('nama')||'Tamu Undangan';
   $('#ayatArab').textContent=C.ayat.arab; $('#ayatTerj').textContent=`“${C.ayat.terjemah}”`; $('#ayatSrc').textContent=C.ayat.sumber;
   $('#gName').textContent=C.groom.full; $('#gPar').textContent=C.groom.parents; $('#bName').textContent=C.bride.full; $('#bPar').textContent=C.bride.parents;
-  $('#events').innerHTML = C.events.map(e=>`<article class="card rv">${corners}<h3>${esc(e.title)}</h3><p><b>${esc(e.date)}</b></p>${e.time?`<p>${esc(e.time)}</p>`:''}<p><b>${esc(e.place)}</b></p><p>${esc(e.address)}</p><a class="btn" target="_blank" rel="noopener" href="${esc(e.maps)}">Google Maps</a></article>`).join('');
+  $('#events').innerHTML = C.events.map(e=>`<article class="card rv">${corners}<h3>${esc(e.title)}</h3>${e.note?`<p class="note">${esc(e.note)}</p>`:''}<p><b>${esc(e.date)}</b></p>${e.time?`<p>${esc(e.time)}</p>`:''}<p><b>${esc(e.place)}</b></p><p>${esc(e.address)}</p><a class="btn" target="_blank" rel="noopener" href="${esc(e.maps)}">Google Maps</a></article>`).join('');
   $('#gifts').innerHTML = C.gifts.map((b,i)=>`<div class="atm rv"><span class="atm-bank">${esc(b.bank)}</span><div class="chip"></div>${b.logo?`<img class="atm-logo" src="${esc(b.logo)}" alt="${esc(b.bank)}" onerror="this.remove()">`:''}<button class="atm-no" data-copy="${i}" title="Ketuk untuk menyalin">${esc(b.number)}</button><p class="atm-name">${esc(b.name)}</p></div>`).join('');
   $('#giftAddr').innerHTML = `<h3>Kirim Hadiah</h3><p>${esc(C.giftAddress)}</p>`;
   $('#duaText').textContent = C.dua; $('#yr').textContent = new Date().getFullYear();
